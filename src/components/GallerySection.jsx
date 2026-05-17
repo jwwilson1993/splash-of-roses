@@ -1,49 +1,42 @@
 import { Instagram } from 'lucide-react';
 import { business, galleryItems } from '../data/siteData.js';
 
-function RosePair({ className }) {
+function GalleryMark() {
   return (
-    <span className={`inline-flex items-center gap-2 text-brand-burgundy ${className ?? ''}`} aria-hidden>
-      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.2" d="M12 21c-3-4.5-8-9-8-15a8 8 0 1116 0c0 6-5 10.5-8 15v2M12 3v6" />
+    <div className="mx-auto mb-2 flex max-w-56 items-center justify-center gap-3 text-brand-burgundy" aria-hidden>
+      <span className="h-px flex-1 bg-brand-rose/25" />
+      <svg className="h-6 w-6 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.3" d="M16 28c-4-5.5-10-12-10-19a10 10 0 1020 0c0 7-6 13.5-10 19v2M16 6v8" />
       </svg>
-      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.2" d="M12 21c-3-4.5-8-9-8-15a8 8 0 1116 0c0 6-5 10.5-8 15v2M12 3v6" />
-      </svg>
-    </span>
+      <span className="h-px flex-1 bg-brand-rose/25" />
+    </div>
   );
 }
 
 export function GallerySection() {
   return (
-    <section id="gallery" className="scroll-mt-24 bg-brand-cream py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <header className="flex flex-col items-center text-center">
-          <div className="flex items-center gap-3">
-            <RosePair />
-          </div>
-          <h2 className="mt-4 font-display text-4xl font-semibold text-brand-burgundy sm:text-5xl">
+    <section id="gallery" className="scroll-mt-24 bg-[#fff7f5] py-10 sm:py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="text-center">
+          <GalleryMark />
+          <h2 className="font-display text-3xl font-semibold uppercase tracking-[0.08em] text-brand-burgundy sm:text-4xl">
             Follow the vibes
           </h2>
-          <p className="mt-4 max-w-xl text-brand-muted">
-            Check out our latest events and creations on{' '}
-            <a href={business.instagramUrl} className="font-semibold text-brand-rose underline-offset-4 hover:underline">
-              Instagram
-            </a>
-            !
+          <p className="mt-2 text-sm text-black sm:text-base">
+            Check out our latest events and creations on Instagram!
           </p>
         </header>
 
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+        <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
           {galleryItems.map((item) => (
             <li key={item.id}>
-              <figure className="group overflow-hidden rounded-2xl border border-brand-blush bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <figure className="group overflow-hidden rounded-md bg-white shadow-card ring-1 ring-brand-blush/80 transition duration-300 hover:-translate-y-1 hover:shadow-soft">
                 <img
                   src={item.src}
                   alt={item.alt}
-                  width={600}
-                  height={600}
-                  className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
+                  width={240}
+                  height={200}
+                  className="h-32 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-40 lg:h-44"
                   loading="lazy"
                 />
               </figure>
@@ -51,14 +44,14 @@ export function GallerySection() {
           ))}
         </ul>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-7 flex justify-center">
           <a
             href={business.instagramUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-burgundy px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-burgundy-dark"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand-burgundy px-8 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-burgundy-dark"
           >
-            <Instagram className="h-5 w-5" aria-hidden />
+            <Instagram className="h-4 w-4" aria-hidden />
             Follow us on Instagram
           </a>
         </div>

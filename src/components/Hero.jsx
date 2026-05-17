@@ -1,105 +1,61 @@
-import { Calendar, Wine } from 'lucide-react';
+import { Calendar, ShoppingBag } from 'lucide-react';
 import { hero, logo } from '../data/siteData.js';
-
-function RoseAccent({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 80 80" fill="none" aria-hidden>
-      <circle cx="40" cy="40" r="36" className="stroke-brand-blush" strokeWidth="1" opacity="0.5" />
-      <path
-        className="stroke-brand-rose/40"
-        strokeLinecap="round"
-        strokeWidth="1.2"
-        d="M40 56c-8-10-18-22-18-34 0-8 6-14 14-14s14 6 14 14c0 12-10 24-18 34v4M40 20v12m-8-4c4-6 10-8 12-12m4 12c4-6 10-8 12-12"
-      />
-    </svg>
-  );
-}
 
 export function Hero() {
   return (
-    <section id="home" className="relative scroll-mt-28 overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
+    <section id="home" className="relative scroll-mt-28 overflow-hidden bg-[#fff3f1] pt-16 sm:pt-20">
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-blush via-brand-cream to-brand-cream"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-brand-blush blur-3xl"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 left-10 h-64 w-64 rounded-full bg-rose-100/60 blur-3xl"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,.92),transparent_28%),linear-gradient(90deg,rgba(255,247,246,.96)_0%,rgba(255,244,243,.86)_42%,rgba(255,238,236,.38)_100%)]"
         aria-hidden
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
-        <div className="relative">
-          <RoseAccent className="pointer-events-none absolute -left-8 -top-6 h-28 w-28 opacity-80 sm:h-36 sm:w-36" />
+      <div className="relative mx-auto grid min-h-[380px] max-w-7xl grid-cols-[0.94fr_1.06fr] items-center gap-0 px-4 py-7 sm:min-h-[500px] sm:px-6 sm:py-10 lg:min-h-[610px] lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+        <div className="relative z-20 flex max-w-xl flex-col items-center text-center">
+          <img
+            src={logo.src}
+            alt={logo.alt}
+            className="relative z-10 w-full max-w-[180px] object-contain drop-shadow-sm min-[430px]:max-w-[220px] sm:max-w-[390px] lg:max-w-[500px]"
+            width={700}
+            height={360}
+            decoding="async"
+          />
 
-          <div className="relative mx-auto flex max-w-md flex-col items-center text-center lg:mx-0 lg:items-start lg:text-left">
-            <div className="relative mb-6 w-full max-w-sm">
-              <div
-                className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-rose-100/80 to-brand-blush blur-xl"
-                aria-hidden
-              />
-              <img
-                src={logo.src}
-                alt=""
-                className="relative z-10 mx-auto w-full max-w-[280px] object-contain lg:mx-0"
-                width={560}
-                height={280}
-                decoding="async"
-              />
-              <span className="sr-only">Splash of Roses</span>
-            </div>
+          <h1 className="mt-3 text-[11px] font-extrabold uppercase leading-snug tracking-[0.1em] text-black min-[430px]:text-xs sm:mt-5 sm:text-base lg:text-lg">
+            Bold drinks. Beautiful moments.
+          </h1>
+          <p className="mt-2 max-w-48 text-[11px] leading-relaxed text-black min-[430px]:max-w-60 sm:mt-4 sm:max-w-md sm:text-sm lg:text-base">
+            {hero.subtext}
+          </p>
 
-            <h1 className="font-display text-3xl font-bold uppercase leading-[1.1] tracking-[0.06em] text-brand-burgundy sm:text-4xl lg:text-5xl">
-              Bold drinks.{' '}
-              <span className="mt-1 block bg-gradient-to-r from-brand-burgundy to-brand-rose bg-clip-text text-transparent">
-                Beautiful moments.
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-brand-muted">{hero.subtext}</p>
-
-            <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <a
-                href="#menu"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-burgundy px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-burgundy-dark"
-              >
-                <Wine className="h-5 w-5" strokeWidth={2} aria-hidden />
-                View menu
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-brand-burgundy bg-white/90 px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] text-brand-burgundy shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-blush"
-              >
-                <Calendar className="h-5 w-5" strokeWidth={2} aria-hidden />
-                Book an event
-              </a>
-            </div>
+          <div className="mt-4 flex w-full max-w-44 flex-col justify-center gap-2 min-[430px]:max-w-52 sm:mt-7 sm:max-w-none sm:flex-row sm:gap-3">
+            <a
+              href="#menu"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-burgundy px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-burgundy-dark sm:gap-2 sm:px-8 sm:py-4 sm:text-sm"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2} aria-hidden />
+              View menu
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-brand-burgundy bg-white/70 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-brand-burgundy shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:gap-2 sm:border-2 sm:px-8 sm:py-4 sm:text-sm"
+            >
+              <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2} aria-hidden />
+              Book an event
+            </a>
           </div>
         </div>
 
-        <div className="relative lg:justify-self-end">
-          <div
-            className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-brand-blush via-rose-50/50 to-transparent blur-2xl"
-            aria-hidden
+        <figure className="relative z-10 -ml-8 h-full min-h-[300px] w-[calc(100%+2rem)] self-stretch overflow-hidden sm:-ml-12 sm:min-h-[390px] lg:-ml-10 lg:min-h-[520px]">
+          <img
+            src={hero.imageUrl}
+            alt="Splash of Roses mobile drink trailer decorated with roses"
+            className="h-full w-full object-cover object-center"
+            width={760}
+            height={630}
+            fetchPriority="high"
           />
-          <figure className="relative overflow-hidden rounded-3xl border border-white/80 bg-white shadow-soft ring-1 ring-brand-blush">
-            <img
-              src={hero.imageUrl}
-              alt="Splash of Roses mobile drink trailer decorated with florals"
-              className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-[1.02] sm:aspect-[5/4] lg:aspect-auto lg:min-h-[420px]"
-              width={1200}
-              height={960}
-              fetchPriority="high"
-            />
-            <figcaption className="sr-only">Event-ready drink cart with floral styling</figcaption>
-          </figure>
-          <p className="mt-4 text-center text-sm font-medium text-brand-muted lg:text-right">
-            good drinks · good vibes
-          </p>
-        </div>
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#fff3f1] via-[#fff3f1]/70 to-transparent" aria-hidden />
+        </figure>
       </div>
     </section>
   );
