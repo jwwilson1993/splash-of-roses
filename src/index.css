@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  --color-brand-burgundy: #70011b;
+  --color-brand-burgundy-dark: #520114;
+  --color-brand-rose: #b01030;
+  --color-brand-blush: #fdf2f4;
+  --color-brand-cream: #fffbf7;
+  --color-brand-muted: #6b5c62;
+
+  --shadow-soft: 0 24px 60px -20px rgb(112 1 27 / 0.18);
+  --shadow-card: 0 16px 40px -24px rgb(112 1 27 / 0.15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-brand-burgundy-dark);
+    background-color: var(--color-brand-cream);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
